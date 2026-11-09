@@ -1,6 +1,27 @@
 {
   "version": 1,
   "entries": {
+    "perf-nsight-compute-analysis": {
+      "source": "github.com/NVIDIA/TensorRT-LLM/.claude/skills/perf-nsight-compute-analysis",
+      "type": "github-subdir",
+      "installed_at": "2026-11-09T20:00:40.831307+08:00",
+      "repo_url": "https://github.com/NVIDIA/TensorRT-LLM.git",
+      "subdir": ".claude/skills/perf-nsight-compute-analysis",
+      "version": "82cf1af",
+      "tree_hash": "ee3eededeb29f22fe4b0f205cf7479cb3ccff553",
+      "commit": "82cf1afb0a6ed294b61f5932016e31dd1b682247",
+      "file_hashes": {
+        "SKILL.md": "sha256:527a14d89831df8c7ec86ed17e79b3fe37dc364809907eb9ea88f0ab757beb75",
+        "references/advanced-profiling.md": "sha256:7b0b98a887f44d7f705d4723b3e00c8a8552f967b4fec57872ffb9141d258079",
+        "references/bottleneck-guide.md": "sha256:7b80423088be640dfdcfab93dbd7da0395dfcbbdc24e4e5140fe1ed75c60a40d",
+        "references/cli-reference.md": "sha256:7d8dae02aef4adc5856eb813b56baacc6be1f29477e8e3fe68a5aff5b3fa871f",
+        "references/memory-analysis.md": "sha256:2e334c398ccd053210df6200bd3c82c3c8180700750c78e13e7dc38ab272d367",
+        "references/metrics-guide.md": "sha256:6019f3621d7191f9c8a9871847a0bc63c9ca23e7a56b10dff4e30c9a73f52e03",
+        "references/python-report-api.md": "sha256:1b2dfe1fe5764dda3955e45b6adb0d0c68cae2d2ad8022d51cda4ef248d6f507",
+        "references/roofline-analysis.md": "sha256:0cdfc3ad1fd460a88b579d75d48f26ff0109a91e572b16f2bf69fd527660cae8",
+        "references/sections-guide.md": "sha256:b0557a69bfc2170a165b601c061a15b27739d16f994d9db0981645296767538f"
+      }
+    },
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
