@@ -1,0 +1,419 @@
+#!/usr/bin/env bash
+# rexp —— 远程实验统一入口（在项目根目录下运行，读取 .remote-exp.conf）
+#
+#   rexp init                       在当前目录生成 .remote-exp.conf 模板
+#   rexp check   [-H host]          检查 SSH 连通、远程依赖、磁盘、GPU
+#   rexp gpus    [-H host]          查看 GPU 占用（含 rexp 锁）
+#   rexp launch  -c CFG [-H host] [-g 0,1|auto:N|none] [-s SEED] [-t TAG]
+#                [--allow-dirty] [--dry-run] [-- 额外参数...]
+#                                   同步代码并后台启动一次实验，最后一行输出 RUN_ID
+#   rexp status  RUN_ID...          查询状态
+#   rexp wait    RUN_ID... [--interval 60] [--max-wait 9m]
+#                                   轮询直到结束并自动拉回结果
+#                                   退出码：0 全部 done；1 有失败；2 达到 max-wait 仍在运行
+#   rexp fetch   RUN_ID...          拉回结果（排除大文件）
+#   rexp tail    RUN_ID [-n 50]     远程日志末尾
+#   rexp stop    RUN_ID             终止 rexp 启动的 run
+#   rexp list    [--refresh]        本地 run 列表（--refresh 会刷新未结束的状态）
+#   rexp active  [-H host]          远程仍在运行的 run
+
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL_DIR="$(dirname "$SCRIPT_DIR")"
+
+die() { echo "ERROR: $1" >&2; exit "${2:-1}"; }
+info() { echo "[rexp] $*" >&2; }
+
+find_conf() {
+  local d=$PWD
+  while [[ $d != / ]]; do
+    [[ -f $d/.remote-exp.conf ]] && { echo "$d"; return 0; }
+    d=$(dirname "$d")
+  done
+  return 1
+}
+
+load_conf() {
+  PROJECT_ROOT=$(find_conf) || die "找不到 .remote-exp.conf，请先在项目根目录运行 'rexp init' 并填写"
+  cd "$PROJECT_ROOT"
+  # 默认值
+  HOSTS="" DEFAULT_HOST="" REMOTE_DIR="exp_workspace" RUNS_DIR="exp_runs"
+  REMOTE_ENV_CMD="" ENTRY="" MAX_HOURS=4 GPU_FREE_MEM_MB=1000 GPU_FREE_UTIL=10
+  MAX_CONCURRENT_RUNS=4 MIN_FREE_DISK_GB=20 MIN_SEEDS=3 GPU_HOURS_BUDGET=8
+  SYNC_DELETE=0 SYNC_RESPECT_GITIGNORE=1
+  SYNC_EXCLUDES=".git __pycache__ *.pyc wandb/ *.ckpt *.pt *.safetensors *.bin"
+  FETCH_EXCLUDES="*.ckpt *.pt *.safetensors *.bin *.pth"
+  # shellcheck disable=SC1091
+  source "$PROJECT_ROOT/.remote-exp.conf"
+  [[ -n $DEFAULT_HOST ]] || DEFAULT_HOST=${HOSTS%% *}
+  # 项目根就是 $HOME 时，launch 会把整个家目录同步到服务器 —— 直接拒绝
+  [[ $PROJECT_ROOT != "$HOME" ]] \
+    || die ".remote-exp.conf 位于家目录 ${HOME}。rexp 把配置文件所在目录当作项目根并整体同步到服务器，请把它移到具体的项目仓库根目录下（如 ~/repo/<项目>/.remote-exp.conf）"
+  REMOTE_DIR=${REMOTE_DIR%/}
+  # REMOTE_DIR：远程专用代码目录。相对路径 = 远程 $HOME 下；也可以是绝对路径（如 NFS）
+  [[ -n $REMOTE_DIR && $REMOTE_DIR != . && $REMOTE_DIR != *..* && $REMOTE_DIR != "~"* ]] \
+    || die "REMOTE_DIR 不能为空、. 、以 ~ 开头或包含 ..（远程 \$HOME 下的目录直接写相对路径即可）"
+  if [[ $REMOTE_DIR == /* ]]; then
+    local depth; depth=$(echo "$REMOTE_DIR" | tr -cd '/' | wc -c | tr -d ' ')
+    (( depth >= 2 )) || die "REMOTE_DIR=$REMOTE_DIR 层级太浅，请使用专用的子目录（如 /nfs/xxx/<you>/exp_workspace）"
+  fi
+  # RUNS_DIR：同时是本地（相对项目根）和远程（相对 REMOTE_DIR）的目录，只能是相对路径
+  RUNS_DIR=${RUNS_DIR%/}
+  [[ -n $RUNS_DIR && $RUNS_DIR != /* && $RUNS_DIR != *..* && $RUNS_DIR != . && $RUNS_DIR != "~"* ]] \
+    || die "RUNS_DIR 必须是相对路径（如 exp_runs）：本地位于项目根下，远程位于 REMOTE_DIR 下。当前值：$RUNS_DIR"
+  REMOTE_ENV="GPU_FREE_MEM_MB=$GPU_FREE_MEM_MB GPU_FREE_UTIL=$GPU_FREE_UTIL MAX_CONCURRENT_RUNS=$MAX_CONCURRENT_RUNS MIN_FREE_DISK_GB=$MIN_FREE_DISK_GB"
+}
+
+check_host() {
+  local h=$1 x
+  for x in $HOSTS; do [[ $x == "$h" ]] && return 0; done
+  die "主机 '$h' 不在 HOSTS 白名单中（${HOSTS}）"
+}
+
+rssh() {   # rssh HOST 子命令 参数...   在远程 REMOTE_DIR 中执行 remote_exp.sh
+  local h=$1; shift
+  ssh -o BatchMode=yes -o ConnectTimeout=15 "$h" "cd $(printf %q "$REMOTE_DIR") && $REMOTE_ENV bash .remote-exp/remote_exp.sh $(printf '%q ' "$@")"
+}
+
+sync_helper() {
+  local h=$1
+  ssh -o BatchMode=yes -o ConnectTimeout=15 "$h" "mkdir -p $(printf %q "$REMOTE_DIR")/.remote-exp $(printf %q "$REMOTE_DIR/$RUNS_DIR")"
+  detect_rsync
+  rsync "$RSYNC_A" "$SCRIPT_DIR/remote_exp.sh" "$h:$REMOTE_DIR/.remote-exp/remote_exp.sh"
+}
+
+run_dir() { echo "$RUNS_DIR/$1"; }
+
+# 探测本地 rsync 能力。macOS 15+ 的 /usr/bin/rsync 是 openrsync，不一定支持 -z / --filter；
+# 不支持时退回安全的写法（不压缩 / 用 --exclude-from 代替 .gitignore 过滤）。
+RSYNC_A="" RSYNC_FILTER=""
+detect_rsync() {
+  [[ -n $RSYNC_A ]] && return 0
+  local h; h=$(rsync --help 2>&1 || true)
+  if [[ $h == *--compress* ]]; then RSYNC_A=-az; else RSYNC_A=-a; fi
+  if [[ $h == *--filter* ]]; then RSYNC_FILTER=1; else RSYNC_FILTER=0; fi
+}
+
+# 把空格分隔的模式列表追加为 --exclude 参数（关闭通配符展开，避免 *.pt 被展开成本地文件名）
+add_excludes() {   # add_excludes "<patterns>"  -> 追加到全局数组 RS
+  local e
+  set -f
+  for e in $1; do RS+=(--exclude "$e"); done
+  set +f
+}
+
+run_host() {
+  local f; f="$(run_dir "$1")/run.env"
+  [[ -f $f ]] || die "本地找不到 run $1（${f}）"
+  (source "$f"; echo "$HOST")
+}
+
+# ---------------------------------------------------------------- init
+cmd_init() {
+  [[ -f .remote-exp.conf ]] && die ".remote-exp.conf 已存在"
+  cp "$SKILL_DIR/templates/remote-exp.conf" .remote-exp.conf
+  if [[ -f .gitignore ]] && ! grep -qx 'exp_runs/' .gitignore; then echo 'exp_runs/' >> .gitignore; fi
+  info "已生成 .remote-exp.conf，请填写 HOSTS / ENTRY / REMOTE_ENV_CMD 后运行 'rexp check'"
+}
+
+# ---------------------------------------------------------------- check / gpus
+parse_host_opt() {
+  HOST=$DEFAULT_HOST
+  while [[ $# -gt 0 ]]; do case $1 in -H) HOST=$2; shift 2 ;; *) die "未知参数 $1" ;; esac; done
+  check_host "$HOST"
+}
+
+cmd_check() {
+  load_conf; parse_host_opt "$@"
+  info "检查 $HOST ..."
+  ssh -o BatchMode=yes -o ConnectTimeout=15 "$HOST" true || die "无法免密 SSH 到 ${HOST}（检查 ~/.ssh/config 和密钥）"
+  command -v rsync >/dev/null || die "本地缺少 rsync"
+  ssh -o BatchMode=yes "$HOST" "command -v rsync >/dev/null" || die "远程缺少 rsync"
+  sync_helper "$HOST"
+  rssh "$HOST" preflight
+  echo "--- GPU (idx,mem_used_mb,util%,locked_by,free) ---"
+  rssh "$HOST" gpus
+  if [[ -n $REMOTE_ENV_CMD ]]; then
+    ssh -o BatchMode=yes "$HOST" "cd $(printf %q "$REMOTE_DIR") && $REMOTE_ENV_CMD && python --version" \
+      && echo "env_cmd=ok" || echo "env_cmd=FAILED（REMOTE_ENV_CMD 执行失败）"
+  fi
+  [[ -n $ENTRY ]] || echo "WARN: ENTRY 未配置"
+}
+
+cmd_gpus() { load_conf; parse_host_opt "$@"; sync_helper "$HOST"; rssh "$HOST" gpus; }
+
+# ---------------------------------------------------------------- launch
+cmd_launch() {
+  load_conf
+  local cfg="" host=$DEFAULT_HOST gspec="auto:1" seed=0 tag="" allow_dirty=0 dry=0 extra=() n_extra=0
+  while [[ $# -gt 0 ]]; do
+    case $1 in
+      -c) cfg=$2; shift 2 ;;
+      -H) host=$2; shift 2 ;;
+      -g) gspec=$2; shift 2 ;;
+      -s) seed=$2; shift 2 ;;
+      -t) tag=$2; shift 2 ;;
+      --allow-dirty) allow_dirty=1; shift ;;
+      --dry-run) dry=1; shift ;;
+      --) shift; n_extra=$#; if (( n_extra )); then extra=("$@"); fi; break ;;
+      *) die "未知参数 $1" ;;
+    esac
+  done
+  [[ -n $cfg ]] || die "需要 -c 配置文件"
+  [[ -f $cfg ]] || die "配置文件不存在: $cfg"
+  [[ -n $ENTRY ]] || die ".remote-exp.conf 中未设置 ENTRY"
+  [[ $seed =~ ^[0-9]+$ ]] || die "seed 必须是整数"
+  check_host "$host"
+  [[ -n $tag ]] || tag=$(basename "${cfg%.*}")
+  [[ $tag =~ ^[A-Za-z0-9._-]+$ ]] || die "tag 只能包含字母数字 . _ -"
+
+  # git 状态
+  local commit="none" dirty=0
+  if git rev-parse --git-dir >/dev/null 2>&1; then
+    commit=$(git rev-parse HEAD 2>/dev/null || echo none)
+    if [[ -n $(git status --porcelain --untracked-files=no 2>/dev/null) ]]; then dirty=1; fi
+    if (( dirty && !allow_dirty )); then
+      die "工作区有未提交改动。正式实验请先 commit；探索性实验加 --allow-dirty（结论会被标记为探索性）" 7
+    fi
+  fi
+
+  local run_id rd
+  run_id="$(date +%Y%m%d-%H%M%S)-${tag}-s${seed}"
+  rd=$(run_dir "$run_id")
+  [[ -e $rd ]] && die "$rd 已存在"
+
+  if (( ! dry )); then sync_helper "$host"; fi
+
+  # 选择 GPU
+  local gpus
+  case $gspec in
+    none) gpus=none ;;
+    auto:*)
+      local n=${gspec#auto:}
+      if (( dry )); then gpus="<auto:$n>"; else
+        local lst; lst=$(rssh "$host" gpus)
+        [[ $lst == NO_GPU ]] && die "$host 上没有 nvidia-smi；CPU 实验请用 -g none"
+        gpus=$(echo "$lst" | awk -F, '$5==1{print $1}' | head -n "$n" | paste -sd, -)
+        local got; got=$(echo "$gpus" | tr ',' '\n' | grep -c . || true)
+        if (( got < n )); then
+          echo "$lst" >&2
+          die "$host 空闲 GPU 不足（需要 ${n}，可用 ${got}）" 8
+        fi
+      fi ;;
+    *)
+      [[ $gspec =~ ^[0-9]+(,[0-9]+)*$ ]] || die "-g 格式应为 0,1 / auto:N / none"
+      gpus=$gspec
+      if (( ! dry )); then
+        local lst g; lst=$(rssh "$host" gpus)
+        IFS=',' read -ra gl <<< "$gpus"
+        for g in "${gl[@]}"; do
+          echo "$lst" | awk -F, -v g="$g" '$1==g && $5==1{f=1} END{exit !f}' \
+            || { echo "$lst" >&2; die "GPU $g 在 $host 上非空闲" 8; }
+        done
+      fi ;;
+  esac
+
+  # 生成 run 目录
+  mkdir -p "$rd"
+  local ext="${cfg##*.}"; [[ $ext == "$cfg" ]] && ext="cfg"
+  cp "$cfg" "$rd/config.$ext"
+  echo "$commit" > "$rd/commit.txt"
+  if git rev-parse --git-dir >/dev/null 2>&1; then git diff HEAD > "$rd/diff.patch" 2>/dev/null || true; fi
+
+  local remote_rd="$RUNS_DIR/$run_id" cmd
+  cmd=$ENTRY
+  cmd=${cmd//\{config\}/$(printf %q "$remote_rd/config.$ext")}
+  cmd=${cmd//\{out\}/$(printf %q "$remote_rd")}
+  cmd=${cmd//\{seed\}/$seed}
+  cmd=${cmd//\{run_id\}/$run_id}
+  local extra_str=""
+  if (( n_extra )); then extra_str="${extra[*]}"; cmd+=" $(printf '%q ' "${extra[@]}")"; fi
+
+  {
+    echo '#!/usr/bin/env bash'
+    echo '# 由 rexp 生成，请勿手改'
+    echo 'set -eo pipefail'
+    if [[ $REMOTE_DIR == /* ]]; then echo "cd $(printf %q "$REMOTE_DIR")"
+    else echo "cd \"\$HOME\"/$(printf %q "$REMOTE_DIR")"; fi
+    [[ -n $REMOTE_ENV_CMD ]] && echo "$REMOTE_ENV_CMD"
+    [[ $gpus != none ]] && echo "export CUDA_VISIBLE_DEVICES=$(printf %q "$gpus")"
+    echo "export REXP_RUN_ID=$run_id REXP_OUT=$(printf %q "$remote_rd") REXP_SEED=$seed"
+    echo "echo \"[rexp] \$(date -Iseconds) start $run_id on \$(hostname) gpus=${gpus}\""
+    echo "$cmd"
+  } > "$rd/job.sh"
+
+  {
+    printf 'HOST=%q\nGPUS=%q\nMAX_HOURS=%q\nTAG=%q\nSEED=%q\n' "$host" "$gpus" "$MAX_HOURS" "$tag" "$seed"
+    printf 'REMOTE_ENV_CMD=%q\n' "$REMOTE_ENV_CMD"
+  } > "$rd/run.env"
+
+  RID=$run_id TAG=$tag SEED=$seed HOST_=$host GPUS_=$gpus CFG=$cfg COMMIT=$commit DIRTY=$dirty \
+  EXTRA="$extra_str" python3 - "$rd/meta.json" <<'PY'
+import json, os, sys, datetime
+m = {
+  "run_id": os.environ["RID"], "tag": os.environ["TAG"], "seed": int(os.environ["SEED"]),
+  "host": os.environ["HOST_"], "gpus": os.environ["GPUS_"], "config_src": os.environ["CFG"],
+  "commit": os.environ["COMMIT"], "dirty": os.environ["DIRTY"] == "1",
+  "extra_args": os.environ["EXTRA"], "launched_at": datetime.datetime.now().isoformat(timespec="seconds"),
+}
+json.dump(m, open(sys.argv[1], "w"), ensure_ascii=False, indent=2)
+PY
+
+  if (( dry )); then
+    info "dry-run：将生成的 job.sh 如下（未同步、未启动，已清理临时 run 目录）"
+    cat "$rd/job.sh" >&2
+    rm -rf "$rd"; return 0
+  fi
+
+  # 同步代码 + run 目录
+  detect_rsync
+  RS=("$RSYNC_A")
+  if (( SYNC_DELETE )); then RS+=(--delete); fi
+  if (( SYNC_RESPECT_GITIGNORE )) && [[ -f .gitignore ]]; then
+    if (( RSYNC_FILTER )); then
+      RS+=(--filter=':- .gitignore')
+    else
+      # openrsync：只用根目录 .gitignore，去掉注释、空行和 ! 取反规则
+      local exf="$rd/.sync_excludes"
+      grep -vE '^[[:space:]]*(#|!|$)' .gitignore > "$exf" || true
+      RS+=(--exclude-from "$exf")
+    fi
+  fi
+  add_excludes "$SYNC_EXCLUDES"
+  RS+=(--exclude "/$RUNS_DIR/" --exclude "/.remote-exp/" --exclude "/.remote-exp.conf")
+  info "同步代码到 $host:$REMOTE_DIR/"
+  rsync "${RS[@]}" ./ "$host:$REMOTE_DIR/"
+  rsync "$RSYNC_A" "$rd/" "$host:$REMOTE_DIR/$remote_rd/"
+
+  if ! out=$(rssh "$host" start "$remote_rd" 2>&1); then
+    echo "launch_failed" > "$rd/STATUS"
+    echo "$out" > "$rd/launch_error.txt"
+    die "启动失败：$out" 9
+  fi
+  info "$out"
+  info "已启动 $run_id @ $host gpus=$gpus"
+  echo "$run_id"
+}
+
+# ---------------------------------------------------------------- status / wait / fetch
+remote_status() { rssh "$(run_host "$1")" status "$RUNS_DIR/$1"; }
+
+is_final() { [[ $1 != running && $1 != starting ]]; }
+
+cmd_status() {
+  load_conf; [[ $# -gt 0 ]] || die "需要 RUN_ID"
+  local id s
+  for id in "$@"; do
+    s=$(remote_status "$id")
+    is_final "$s" && echo "$s" > "$(run_dir "$id")/STATUS"
+    echo "$id $s"
+  done
+}
+
+fetch_one() {
+  local id=$1 h
+  h=$(run_host "$id")
+  detect_rsync
+  RS=("$RSYNC_A")
+  add_excludes "$FETCH_EXCLUDES"
+  rsync "${RS[@]}" "$h:$REMOTE_DIR/$RUNS_DIR/$id/" "$(run_dir "$id")/"
+}
+
+cmd_fetch() {
+  load_conf; [[ $# -gt 0 ]] || die "需要 RUN_ID"
+  local id; for id in "$@"; do fetch_one "$id"; info "已拉回 $id ($(cat "$(run_dir "$id")/STATUS" 2>/dev/null || echo '?'))"; done
+}
+
+to_sec() {   # 9m / 2h / 30s / 120
+  local v=$1
+  case $v in *h) echo $(( ${v%h} * 3600 )) ;; *m) echo $(( ${v%m} * 60 )) ;; *s) echo "${v%s}" ;; *) echo "$v" ;; esac
+}
+
+cmd_wait() {
+  load_conf
+  local ids=() n_ids=0 interval=60 maxwait=0
+  while [[ $# -gt 0 ]]; do
+    case $1 in
+      --interval) interval=$(to_sec "$2"); shift 2 ;;
+      --max-wait) maxwait=$(to_sec "$2"); shift 2 ;;
+      *) ids+=("$1"); n_ids=$((n_ids+1)); shift ;;
+    esac
+  done
+  (( n_ids )) || die "需要 RUN_ID"
+  local start; start=$(date +%s)
+  # 用与 ids 下标对应的普通数组记录最终状态（兼容 macOS 自带的 bash 3.2）
+  local fin=() i
+  for i in "${!ids[@]}"; do fin[i]=""; done
+  while :; do
+    local id s pending=0
+    for i in "${!ids[@]}"; do
+      id=${ids[i]}
+      [[ -n ${fin[i]} ]] && continue
+      s=$(remote_status "$id" || echo unreachable)
+      if [[ $s == unreachable ]]; then info "$id: 远程暂不可达，稍后重试"; pending=1; continue; fi
+      if is_final "$s"; then
+        fin[i]=$s; fetch_one "$id"; echo "$s" > "$(run_dir "$id")/STATUS"
+        info "$id -> ${s}（已拉回）"
+      else pending=1; fi
+    done
+    (( pending )) || break
+    if (( maxwait > 0 && $(date +%s) - start + interval > maxwait )); then
+      for i in "${!ids[@]}"; do echo "${ids[i]} ${fin[i]:-running}"; done
+      return 2
+    fi
+    sleep "$interval"
+  done
+  local rc=0
+  for i in "${!ids[@]}"; do echo "${ids[i]} ${fin[i]}"; [[ ${fin[i]} == done ]] || rc=1; done
+  return $rc
+}
+
+cmd_tail() {
+  load_conf
+  local id=${1:?RUN_ID} n=50; shift
+  [[ ${1:-} == -n ]] && n=$2
+  rssh "$(run_host "$id")" tail "$RUNS_DIR/$id" "$n"
+}
+
+cmd_stop() {
+  load_conf; local id=${1:?RUN_ID}
+  rssh "$(run_host "$id")" stop "$RUNS_DIR/$id"
+  fetch_one "$id" || true
+}
+
+cmd_active() { load_conf; parse_host_opt "$@"; rssh "$HOST" active; }
+
+cmd_list() {
+  load_conf
+  local refresh=0; [[ ${1:-} == --refresh ]] && refresh=1
+  [[ -d $RUNS_DIR ]] || { info "还没有 run"; return 0; }
+  printf '%-44s %-16s %-5s %-10s %-8s %s\n' RUN_ID TAG SEED HOST GPUS STATUS
+  local d id s
+  for d in "$RUNS_DIR"/*/; do
+    [[ -f $d/run.env ]] || continue
+    id=$(basename "$d")
+    s=$(cat "$d/STATUS" 2>/dev/null || echo running)
+    if (( refresh )) && ! is_final "$s"; then
+      s=$(remote_status "$id" || echo unreachable)
+      is_final "$s" && [[ $s != unreachable ]] && echo "$s" > "$d/STATUS"
+    fi
+    ( source "$d/run.env"; printf '%-44s %-16s %-5s %-10s %-8s %s\n' "$id" "$TAG" "$SEED" "$HOST" "$GPUS" "$s" )
+  done
+}
+
+sub=${1:-help}; shift || true
+case $sub in
+  init) cmd_init ;;
+  check) cmd_check "$@" ;;
+  gpus) cmd_gpus "$@" ;;
+  launch) cmd_launch "$@" ;;
+  status) cmd_status "$@" ;;
+  wait) cmd_wait "$@" ;;
+  fetch) cmd_fetch "$@" ;;
+  tail) cmd_tail "$@" ;;
+  stop) cmd_stop "$@" ;;
+  list) cmd_list "$@" ;;
+  active) cmd_active "$@" ;;
+  help|-h|--help) sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' ;;
+  *) die "未知子命令 ${sub}（rexp help 查看用法）" ;;
+esac

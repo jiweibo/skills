@@ -1,0 +1,12 @@
+<!-- remote-experiment:begin -->
+## 远程实验
+
+本项目的远程实验统一使用 `remote-experiment` skill（工具为 `rexp` 和 `analyze.py`，配置在 `.remote-exp.conf`）。
+
+- 只能通过 `rexp launch` 在远程运行实验；ssh 只能用于只读诊断（nvidia-smi、ls、cat、tail、df、ps）。
+- 只能停止由 rexp 启动的 run（`rexp stop`），不得 kill 其他进程。
+- 不得在服务器上执行 sudo、rm -rf、修改系统配置，或安装系统级软件包。
+- 结论只能来自 `analyze.py` 生成的 summary.md，并按 `templates/conclusion.md` 的格式撰写。
+- 以下情况必须先停下来问我：超出 GPU 预算、连续两次同因失败、需要改依赖/数据/实验范围以外的代码、结果与预期严重不符。
+<!-- 项目特有的补充规则写在下面，例如：指标方向、常用 baseline、哪些 GPU 不要用 -->
+<!-- remote-experiment:end -->

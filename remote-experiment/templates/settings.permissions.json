@@ -1,0 +1,25 @@
+{
+  "_comment": "示例：合并到项目的 .claude/settings.json。路径按你实际安装 skill 的位置修改；语法请对照所用 Claude Code 版本的权限文档核对。思路：rexp/analyze 直接放行，ssh 只放行只读诊断命令，危险命令显式拒绝，其他操作都需要人工确认。",
+  "permissions": {
+    "allow": [
+      "Bash(~/.claude/skills/remote-experiment/scripts/rexp:*)",
+      "Bash(python3 ~/.claude/skills/remote-experiment/scripts/analyze.py:*)",
+      "Bash(ssh gpu1 nvidia-smi:*)",
+      "Bash(ssh gpu1 df:*)",
+      "Bash(ssh gpu1 ls:*)",
+      "Bash(ssh gpu1 cat:*)",
+      "Bash(ssh gpu1 tail:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [
+      "Bash(ssh * sudo:*)",
+      "Bash(ssh * rm -rf:*)",
+      "Bash(ssh * kill:*)",
+      "Bash(ssh * pkill:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
