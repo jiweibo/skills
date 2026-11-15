@@ -1,6 +1,63 @@
 {
   "version": 1,
   "entries": {
+    "ncu-report-skill": {
+      "source": "github.com/mit-han-lab/ncu-report-skill",
+      "type": "github",
+      "installed_at": "2026-11-12T20:31:25.807626+08:00",
+      "repo_url": "https://github.com/mit-han-lab/ncu-report-skill.git",
+      "version": "c7980a4",
+      "commit": "c7980a43cb88a8734d113b22b57ff66746cf5719",
+      "file_hashes": {
+        ".gitignore": "sha256:bca90e2658d70033887b763b78979a53fa3f0d7e5f796879cdf3658aa0fc5897",
+        "LICENSE": "sha256:84aab57158a914f448b38d8be29dd842b634a08c192d844f416a256beed4ae94",
+        "README.md": "sha256:0ad97dd6983604b403ad59fb28b06cda3620e355a8dc5c4c573460bd610b1472",
+        "SKILL.md": "sha256:0c75fd53c2fa6bdb8e057b42403445fd5ab40c9af1dc5d3c04977adaa369dd78",
+        "blackwell-cuda-programming.md": "sha256:9d77cd6f96f6e31f4c2cc6ab58b982913e8179131dc205dfc73b8bd94b735530",
+        "helpers/README.md": "sha256:0b960634e6b583bf7fe90bdfce73a22d32bf251cdc5a77349a6d8f47f7de78bd",
+        "helpers/analyze_reports.py": "sha256:9367965a1e57a20c923feec8a54d94f68c978116dab74180de96154b2f74c100",
+        "helpers/extract_stall_hotspots.py": "sha256:68028aa44d6052ee22201a0bd544f7b3152e2ffe99fa62b3faa1e431d3e791fa",
+        "helpers/harness_template.cu": "sha256:7acae743fa20d2bc120e8cfa7fda6b1ee72178fa0a08110127ba83dbf300f3f9",
+        "helpers/list_flashinfer_workloads.py": "sha256:5d38de992c0f1d42a49cfbc36ebace630fa1b92dba9d2e3b7d754576d1d386d8",
+        "helpers/ncu_utils.py": "sha256:e808d37e4b8f0a6260ab1706cb63ddf3e8d77321a79ae5ca4ae602a454db71c8",
+        "helpers/plot_timeline.py": "sha256:db07bd248823a4457775feb4a271b14e17de5d9b225d3c2d8f43ece96ae83db1",
+        "helpers/safetensors_loader.h": "sha256:1935d681420449cee47029e656011bcf09d6caf55ad1fd8303a1decd85d27dc5",
+        "reference/00-directory-layout.md": "sha256:b88c22e6b9936c971124f89eb8a34bb20e901cc26c08fb864f4df4375d758bde",
+        "reference/01-workflow.md": "sha256:21805df9c5948c88e40f1117ad8d0121af2d7da05dc62628fbd0c0af02774012",
+        "reference/02-harness-guide.md": "sha256:91f151e2fdc8c6f0aa1474d71307d3597ed81be8ad63c17d7a811246d1f03ee3",
+        "reference/03-collection.md": "sha256:e0bfdffb6efa69aae8efe9e9cab5d6428a3fd681f6822cb6a76e90a2ca118161",
+        "reference/04-python-api.md": "sha256:3b69ffe8b670761aabb3e9f0b759947db64092c4b5b95448dd443f82b041258d",
+        "reference/05-analysis-dimensions.md": "sha256:c0b8c2f0b3e2e5e3ef003dea93b3b5989a550807d847714f37dca8e05e408d56",
+        "reference/06-diagnosis-playbook.md": "sha256:341209f586f7ca5e31c23c3eb49b56345d3f08b3f85a82cf48369e6534aea4e1",
+        "reference/07-report-template.md": "sha256:0d19709046d9769fef8a556803d1931c8ac971d8559fbbc82e8f8c45b1323f4a",
+        "reference/08-metric-names.md": "sha256:802a8bc68d98f5d818b9dc99bf5d65551d102949cc6a3e1f834b0fb73fe68655",
+        "reference/09-common-issues.md": "sha256:fd30e913d6072587fa52ad4c41a20d29b8ca68eb1a786c6a79d48b171b2d3a87"
+      }
+    },
+    "perf-host-analysis": {
+      "source": "github.com/NVIDIA/TensorRT-LLM/.claude/skills/perf-host-analysis",
+      "type": "github-subdir",
+      "installed_at": "2026-11-12T20:32:21.500416+08:00",
+      "repo_url": "https://github.com/NVIDIA/TensorRT-LLM.git",
+      "subdir": ".claude/skills/perf-host-analysis",
+      "version": "ad43776",
+      "tree_hash": "01bf947deb1e41d28d5d167dff72a1bbbb82f8d1",
+      "commit": "ad43776e8f657918b3fe21abcd7725f358ec17c2",
+      "file_hashes": {
+        "SKILL.md": "sha256:d163b0d34500244977567e138ba3673320a1c94de9e9b7470f28f5be412b55df",
+        "references/examples.md": "sha256:80ed0358a394e8f7c5e94cb1734aa1bc51769615538b84bb188e7c1447d86922",
+        "references/iteration-isolation-techniques.md": "sha256:cdb2b2e50cb3b105f1111bb7b540041c3c8e3251bd9d7abd25615affb23c103c",
+        "references/kernel-level-analysis.md": "sha256:0831f4ee67863c36ab18ec50622238bfc0e76d180f6e6e1ed90327657071b291",
+        "references/metrics.md": "sha256:e74d84287b337f20c1821e9cb16bd0ff5a949985adadca89c96c34ae9b796d01",
+        "references/nsys-schema.md": "sha256:f1bd0f92d6bb7ef02e66edb53b0e4e6703374c3afa0e74fbe924dad52ba59899",
+        "references/output-format.md": "sha256:555ad68fe085902c210492c3abdfc2b8937bd926cdd26674e5d77c001798c068",
+        "references/phase-classification.md": "sha256:beda3ec65f736fd928c627cefebf01c503ceeaba3f4832d0ce08afc2fb3d2a51",
+        "references/thresholds.md": "sha256:c2e70a4e6b18cff5395e69b2cff2b47e68a8e68108fc2c11fc11af0b10541fc9",
+        "references/trtllm-nvtx-ranges.md": "sha256:0e10733df20194fa327f44604094584f8c9316d41275fc3db5a62874a968b1ab",
+        "scripts/analyze_host_overhead.py": "sha256:b500b89a929ea02fd386f1048e6ec05559ef1399bb61b7fa9aaedffd4509a9e5",
+        "scripts/detect_host_overhead.py": "sha256:34911da92c61a5fec65c3c18ebeecc2d1b9bd6af6539abd7ae5a806cf5f6282e"
+      }
+    },
     "perf-nsight-compute-analysis": {
       "source": "github.com/NVIDIA/TensorRT-LLM/.claude/skills/perf-nsight-compute-analysis",
       "type": "github-subdir",
@@ -20,6 +77,26 @@
         "references/python-report-api.md": "sha256:1b2dfe1fe5764dda3955e45b6adb0d0c68cae2d2ad8022d51cda4ef248d6f507",
         "references/roofline-analysis.md": "sha256:0cdfc3ad1fd460a88b579d75d48f26ff0109a91e572b16f2bf69fd527660cae8",
         "references/sections-guide.md": "sha256:b0557a69bfc2170a165b601c061a15b27739d16f994d9db0981645296767538f"
+      }
+    },
+    "perf-nsight-systems": {
+      "source": "github.com/NVIDIA/TensorRT-LLM/.claude/skills/perf-nsight-systems",
+      "type": "github-subdir",
+      "installed_at": "2026-11-12T20:30:40.710523+08:00",
+      "repo_url": "https://github.com/NVIDIA/TensorRT-LLM.git",
+      "subdir": ".claude/skills/perf-nsight-systems",
+      "version": "ad43776",
+      "tree_hash": "496fb8556883f62498147dd6c8bd5d1c9824961a",
+      "commit": "ad43776e8f657918b3fe21abcd7725f358ec17c2",
+      "file_hashes": {
+        "SKILL.md": "sha256:e913cce2fec81d748222967aabcaf32b2aaf31806f2dc30107f245c6b7487d62",
+        "references/app-preparation.md": "sha256:8cbae3129d32680b94dcdcf6c1fd0d5cd2deafed29fc39ed3760558cc32fcad2",
+        "references/cli-post-collection.md": "sha256:583ea6a0bcfce8bfe6b1c76f75edaed66768627424427efeaafbc759039dbfee",
+        "references/cli-profiling.md": "sha256:2ea366f2488d659f94fc9f1b82d18a49d083e458d1aaee5ef778101fe520ed39",
+        "references/expert-systems.md": "sha256:82bd345b0d96160a330db99d33dbc619418d446012fe9d809e5cea22e4aee318",
+        "references/nvtx-analysis.md": "sha256:4f135c448b329ee789ad6bbdb20148e06b9c1015d999777f9620b0f764bb59fe",
+        "references/recipes-dl.md": "sha256:23a3953985992cf363dba9843cc8d6c425974a45548d09da9b8b575c6d495347",
+        "references/stats-reports.md": "sha256:e19384e2b4e052bebef4dca5b6a28f7371c564ed5dd9a970f6e9e9906e9ce368"
       }
     },
     "skillshare": {
@@ -51,6 +128,59 @@
         "references/targets.md": "sha256:336a1e874696111c27102f07d9c0f5299d0856fc47707f49c4d355383c12f822",
         "references/trash.md": "sha256:e53ddc74ccf633d1c67481e616df584542dd882bac3a10e0857459628322f219",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
+      }
+    },
+    "vllm-bench-random-synthetic": {
+      "source": "github.com/vllm-project/vllm-skills/plugins/vllm-skills/skills/vllm-bench-random-synthetic",
+      "type": "github-subdir",
+      "installed_at": "2026-11-15T18:28:41.785232+08:00",
+      "repo_url": "https://github.com/vllm-project/vllm-skills.git",
+      "subdir": "plugins/vllm-skills/skills/vllm-bench-random-synthetic",
+      "version": "c996234",
+      "tree_hash": "cd052a5ccbb3b2f8d789574815d02a057022c1f0",
+      "commit": "c99623410c1531148ff9b39fe1dcb27efbf4bf23",
+      "file_hashes": {
+        "SKILL.md": "sha256:85ed844f11e03632597eddb7b0f52037211f1f2d1651ac7b64229ef460b85fe9"
+      }
+    },
+    "vllm-bench-serve": {
+      "source": "github.com/vllm-project/vllm-skills/plugins/vllm-skills/skills/vllm-bench-serve",
+      "type": "github-subdir",
+      "installed_at": "2026-11-15T18:28:41.871015+08:00",
+      "repo_url": "https://github.com/vllm-project/vllm-skills.git",
+      "subdir": "plugins/vllm-skills/skills/vllm-bench-serve",
+      "version": "c996234",
+      "tree_hash": "501330d7c1209a1fda10fd9e6cab51e629e3a2bc",
+      "commit": "c99623410c1531148ff9b39fe1dcb27efbf4bf23",
+      "file_hashes": {
+        "SKILL.md": "sha256:cb397fad2c5ea8a2d96f083c574647803f649748ac97e15026c0ada6e38476f6"
+      }
+    },
+    "vllm-deploy-simple": {
+      "source": "github.com/vllm-project/vllm-skills/plugins/vllm-skills/skills/vllm-deploy-simple",
+      "type": "github-subdir",
+      "installed_at": "2026-11-15T18:28:41.93173+08:00",
+      "repo_url": "https://github.com/vllm-project/vllm-skills.git",
+      "subdir": "plugins/vllm-skills/skills/vllm-deploy-simple",
+      "version": "c996234",
+      "tree_hash": "44942824f65c489733bbc2a9c9ed8ff541f6e4c2",
+      "commit": "c99623410c1531148ff9b39fe1dcb27efbf4bf23",
+      "file_hashes": {
+        "SKILL.md": "sha256:62c8ec91412d9fd48a6ddb74c841b7995181f9e194c4605f0485a37094761d58",
+        "scripts/quickstart.sh": "sha256:8e79d1fc0821602c92d79b2a968bc0732917ece66dc588bcd7ea2711581ac3e3"
+      }
+    },
+    "vllm-prefix-cache-bench": {
+      "source": "github.com/vllm-project/vllm-skills/plugins/vllm-skills/skills/vllm-prefix-cache-bench",
+      "type": "github-subdir",
+      "installed_at": "2026-11-15T18:28:41.979656+08:00",
+      "repo_url": "https://github.com/vllm-project/vllm-skills.git",
+      "subdir": "plugins/vllm-skills/skills/vllm-prefix-cache-bench",
+      "version": "c996234",
+      "tree_hash": "e687d1a4f01d8d69ac6abff6dd877fe0893f58ea",
+      "commit": "c99623410c1531148ff9b39fe1dcb27efbf4bf23",
+      "file_hashes": {
+        "SKILL.md": "sha256:6e7c9f96b7d49b6f7c4294337625f08639d1746915d21219f117f8144b60e46e"
       }
     }
   }
