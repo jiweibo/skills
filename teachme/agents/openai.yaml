@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teach Me the Project"
+  short_description: "Map architecture, call chains, data flow, and code behavior"
+  default_prompt: "Use $teachme to explain this project, first asking whether the generated documentation should be in Chinese or English."

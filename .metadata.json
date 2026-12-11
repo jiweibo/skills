@@ -1,6 +1,25 @@
 {
   "version": 1,
   "entries": {
+    "investigate-codebase": {
+      "source": "github.com/Data-System-School/agent-skills/investigate-codebase",
+      "type": "github-subdir",
+      "installed_at": "2026-11-26T11:17:03.81267+08:00",
+      "repo_url": "https://github.com/Data-System-School/agent-skills.git",
+      "subdir": "investigate-codebase",
+      "version": "a117418",
+      "tree_hash": "0616a8ded783173e0d6880105336804169655d7e",
+      "commit": "a117418ab3596c59d641cab4cb89bdbe560fb277",
+      "file_hashes": {
+        "SKILL.md": "sha256:68c773acbf76f0b4b84a91533db8767650a13a942f86e7da942c9329303d0c89",
+        "agents/openai.yaml": "sha256:55f63e02e57a44c43509e48b6084545b7159cd7974afe8d959c499420c6f6f56",
+        "assets/icon.svg": "sha256:8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "references/analyze-pr-impact.md": "sha256:53ac06fde909a9b64c233444928852944e6efb69886087c0595de2f3fa0678cb",
+        "references/orient-large-codebase.md": "sha256:01e81515ab11314ae83a97d8b50c0d426f630b0a4697e9742e4b6d041aad0c4c",
+        "references/trace-runtime-flow.md": "sha256:9adf16595a97bb6cce9606e31534f37d4b3b902bd2742032aa4f1bb6f109cd8b",
+        "references/verify-generated-code.md": "sha256:f8bbb135292acd97b3061a575ac6b7af1fca46a69d3617530c642e9631ddeb39"
+      }
+    },
     "ncu-report-skill": {
       "source": "github.com/mit-han-lab/ncu-report-skill",
       "type": "github",
@@ -99,35 +118,65 @@
         "references/stats-reports.md": "sha256:e19384e2b4e052bebef4dca5b6a28f7371c564ed5dd9a970f6e9e9906e9ce368"
       }
     },
+    "runrelay": {
+      "source": "github.com/jiweibo/RunRelay/.agents/skills/runrelay",
+      "type": "github-subdir",
+      "installed_at": "2026-12-09T08:04:13.705107+08:00",
+      "repo_url": "https://github.com/jiweibo/RunRelay.git",
+      "subdir": ".agents/skills/runrelay",
+      "version": "f2ea975",
+      "tree_hash": "6e9d61b9a91b711f6dc70329c030f625e3dba288",
+      "commit": "f2ea97597abd85f3281e4a73a1668586406262a7",
+      "file_hashes": {
+        "SKILL.md": "sha256:fe8b8c2c3f98d3934d237424dbd8a11a131e32e42b1ee266aa090c551867e82a"
+      }
+    },
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-11-09T11:25:59.880316+08:00",
+      "installed_at": "2026-12-07T10:55:34.002435+08:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "ec9b3e6",
-      "tree_hash": "760da9912ed5d508391802184e777361ebed012f",
-      "commit": "ec9b3e688c5c59e367d7f925ab9d85c3c60c6199",
+      "version": "11102e4",
+      "tree_hash": "f156f16edb93b5e998b52a8a37327153ff6d9855",
+      "commit": "11102e4f9c069e84140c4c5d38a8a3c839351e97",
       "file_hashes": {
-        "SKILL.md": "sha256:fe442e24ffdf1ae996551834d3dc63b7c696974a7a928e2558ad96fe18d1e23e",
-        "references/TROUBLESHOOTING.md": "sha256:6964001f3f1fcbaadf0daae7478724ffd12196c20c7b3762876385670660cd99",
+        "SKILL.md": "sha256:9247a00b0cc116201f943489dd5381606e599ce46b286d8e8802cb7b6466a757",
+        "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:eba9fefa8c8cc69e4f82d8126bea33f01303bf55e8b99fcb88c4789452eddce8",
+        "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
         "references/backup.md": "sha256:d794b66b18120cfaae0dcb3773031a08426895fd618d02393337a1eb57f98f6f",
-        "references/extras.md": "sha256:0845bb01f48b1ee6c91eee756319e301b224cec0f944b90dbee370934d0dbb57",
-        "references/hooks.md": "sha256:de0f7c4261adfc9cd1aaa409ff484676c694e45011458d5885afb9108619e07d",
+        "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
+        "references/hooks.md": "sha256:097a3ff6cd3af76f0f175438639e17336af5b47d92fd33b3e6421dfb7e9f620f",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:56242531d4d4bf4a9fdf799e197415a4d94c65cfffeda0bc82ecd33a2b061bad",
+        "references/install.md": "sha256:d081557c0cb568570118d2e676510391f04bea54cf174b7a9d26fe601608c32e",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:baa59365b244c2bc2fa6a693d5e87b0a57698846d6cf2be21081b3a4e498bfd4",
+        "references/mcp.md": "sha256:d8d65a2e8bd7d7b2630e3c4024ed4d52474bbfa07a1c1f278067911689c33e6c",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
-        "references/native-agents.md": "sha256:352d78cb64722717b5660655978afcef3d18638669ab96e0f2325f28d563576e",
-        "references/plugins.md": "sha256:6029edc99ec75b34a8c669d5af86c80ad90a08683a90d4271620438c8bb00bb7",
-        "references/status.md": "sha256:f4eb90d8034cff3394d27dd46d5df976e98ec47e08b8e83efd1bdc10e24b19b1",
-        "references/sync.md": "sha256:aa2740ae9f92181e318f077ae85250cc8041914dfea67123975de30730276511",
-        "references/targets.md": "sha256:336a1e874696111c27102f07d9c0f5299d0856fc47707f49c4d355383c12f822",
-        "references/trash.md": "sha256:e53ddc74ccf633d1c67481e616df584542dd882bac3a10e0857459628322f219",
+        "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
+        "references/plugins.md": "sha256:f4f926f965d987256754403bda8d20ef642fc7a2731261ff74ead0ce7983e1cc",
+        "references/status.md": "sha256:89809824b07f5b5c9f301f3a6d0a3ddafebd801875b01cb801f941055737c6ad",
+        "references/sync.md": "sha256:c80acf3d81c18ac31d52caf89a9815dadc5936e4dcaf3a6e1c5db9e06ed40efa",
+        "references/targets.md": "sha256:3f16581053fa09432629bbebf2228a014e2b797cd3bea1248e6058b35607c249",
+        "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
+      }
+    },
+    "teachme": {
+      "source": "github.com/1oid/teachme/skills/teachme",
+      "type": "github-subdir",
+      "installed_at": "2026-11-30T22:57:33.469589+08:00",
+      "repo_url": "https://github.com/1oid/teachme.git",
+      "subdir": "skills/teachme",
+      "version": "ec76df2",
+      "tree_hash": "feb22356b676a219b1a1a44245d9e41bb4b82cb2",
+      "commit": "ec76df20577d270573925f1fdefdbc96bc027fd9",
+      "file_hashes": {
+        "README.md": "sha256:c4969a5d68eb1d66f82ad2e68c0a789e4328b270a1d41c81da28b13cc9b90afd",
+        "README.zh.md": "sha256:883293b476160e73c7cdfdf621b730c0d8eac9fc142a9652580b7c782c962a89",
+        "SKILL.md": "sha256:cad06af52a9f227cbba45e3faeccf327390e6f0a7dd78f112e33d11975528963",
+        "agents/openai.yaml": "sha256:4b2a0f90904bcf8d677002f6f60cbfa35800e28fe28a81e7f79a0f14ed201ff0",
+        "references/artifact-contract.md": "sha256:c590977c5d1cf2aeb303591dba7a90f35db217b918bda9e59208a7957d5a34df"
       }
     },
     "vllm-bench-random-synthetic": {
@@ -183,5 +232,13 @@
         "SKILL.md": "sha256:6e7c9f96b7d49b6f7c4294337625f08639d1746915d21219f117f8144b60e46e"
       }
     }
-  }
+  },
+  "source_baselines": [
+    {
+      "repo_url": "https://github.com/jiweibo/RunRelay.git",
+      "skills": [
+        ".agents/skills/runrelay"
+      ]
+    }
+  ]
 }
