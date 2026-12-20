@@ -1,6 +1,19 @@
 {
   "version": 1,
   "entries": {
+    "defuddle": {
+      "source": "github.com/obsidianmd/obsidian-skills/plugins/obsidian/skills/defuddle",
+      "type": "github-subdir",
+      "installed_at": "2026-12-19T19:06:14.103793+08:00",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/defuddle",
+      "version": "43d0e1f",
+      "tree_hash": "e9030ba14bbab9a6607160ef81c9cc4caff68acd",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:03f6b519e691cc79290369f05305c1608c0d9f2cfd82e1a8ca430d339b9f862f"
+      }
+    },
     "investigate-codebase": {
       "source": "github.com/Data-System-School/agent-skills/investigate-codebase",
       "type": "github-subdir",
@@ -18,6 +31,33 @@
         "references/orient-large-codebase.md": "sha256:01e81515ab11314ae83a97d8b50c0d426f630b0a4697e9742e4b6d041aad0c4c",
         "references/trace-runtime-flow.md": "sha256:9adf16595a97bb6cce9606e31534f37d4b3b902bd2742032aa4f1bb6f109cd8b",
         "references/verify-generated-code.md": "sha256:f8bbb135292acd97b3061a575ac6b7af1fca46a69d3617530c642e9631ddeb39"
+      }
+    },
+    "json-canvas": {
+      "source": "github.com/obsidianmd/obsidian-skills/plugins/obsidian/skills/json-canvas",
+      "type": "github-subdir",
+      "installed_at": "2026-12-19T19:06:14.226435+08:00",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/json-canvas",
+      "version": "43d0e1f",
+      "tree_hash": "d12c019d3e0601518a6c0d0cd3fe03f85d44e5b0",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:4db4e69eea910b598c249e41bcdda85a70856348adaf11c35371198e258d50a6",
+        "references/EXAMPLES.md": "sha256:f5ce15a4b74643122396265e8c37c828874a4005794de2aee7030662968768eb"
+      }
+    },
+    "knap": {
+      "source": "github.com/obsidianmd/obsidian-skills/plugins/obsidian/skills/knap",
+      "type": "github-subdir",
+      "installed_at": "2026-12-19T19:06:14.291662+08:00",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/knap",
+      "version": "43d0e1f",
+      "tree_hash": "50982fda440d3fcadb0ad048659282cc9a747657",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:3245ee279c7936e55136454a4a9231ce7eea16c3a1fdbd36e1a1a77c17de789b"
       }
     },
     "ncu-report-skill": {
@@ -51,6 +91,62 @@
         "reference/07-report-template.md": "sha256:0d19709046d9769fef8a556803d1931c8ac971d8559fbbc82e8f8c45b1323f4a",
         "reference/08-metric-names.md": "sha256:802a8bc68d98f5d818b9dc99bf5d65551d102949cc6a3e1f834b0fb73fe68655",
         "reference/09-common-issues.md": "sha256:fd30e913d6072587fa52ad4c41a20d29b8ca68eb1a786c6a79d48b171b2d3a87"
+      }
+    },
+    "obsidian-bases": {
+      "source": "github.com/obsidianmd/obsidian-skills/plugins/obsidian/skills/obsidian-bases",
+      "type": "github-subdir",
+      "installed_at": "2026-12-19T19:06:14.373369+08:00",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-bases",
+      "version": "43d0e1f",
+      "tree_hash": "cb6e0e31e0a27c9eb9713b36eee60b5ec363c7bb",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:8146863c4b5cfee9174f6cb81f97347a356ab1a4c4c3f33475493c709457521c",
+        "references/FUNCTIONS_REFERENCE.md": "sha256:511f0fbf268ca44315659f64b313b3409bfe405f3cc9913d7d41e8f9262ee299"
+      }
+    },
+    "obsidian-cli": {
+      "source": "github.com/obsidianmd/obsidian-skills/plugins/obsidian/skills/obsidian-cli",
+      "type": "github-subdir",
+      "installed_at": "2026-12-19T19:06:14.440573+08:00",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-cli",
+      "version": "43d0e1f",
+      "tree_hash": "696b97ed34dd03adaf289461f763bb78e001f145",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:d7220e9734270cfcca254b6b92412c41aa07e5301d11bc34602fb6d205386833"
+      }
+    },
+    "obsidian-headless": {
+      "source": "github.com/obsidianmd/obsidian-skills/plugins/obsidian/skills/obsidian-headless",
+      "type": "github-subdir",
+      "installed_at": "2026-12-19T19:06:14.507197+08:00",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-headless",
+      "version": "43d0e1f",
+      "tree_hash": "dcee9ce0a5c5718daabcfaa7c0245e5996330e52",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:4d940d53788b7665d786486bc7119cb7e86e6d8ccaeec49afa72fa73885dab21"
+      }
+    },
+    "obsidian-markdown": {
+      "source": "github.com/obsidianmd/obsidian-skills/plugins/obsidian/skills/obsidian-markdown",
+      "type": "github-subdir",
+      "installed_at": "2026-12-19T19:06:14.580166+08:00",
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "subdir": "plugins/obsidian/skills/obsidian-markdown",
+      "version": "43d0e1f",
+      "tree_hash": "36b71678f9559692d41f6eefaf8a32f71c72c68a",
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "file_hashes": {
+        "SKILL.md": "sha256:e70f4cff55c6dacb83eeb81853abd3b4521c5414d3ff6696146573fefc553792",
+        "references/CALLOUTS.md": "sha256:9912ec2e3f8711f65b8ceb82cc19cbffc5e6f8ccf2ab627e18926c522c383d8b",
+        "references/EMBEDS.md": "sha256:63b6205507e28fb58cf200bc348a2b139e50ae739743e2e6316732148973cb7a",
+        "references/PROPERTIES.md": "sha256:f2d01b096a1c981a675e86b6a8c46bab271b278497646d465467b8120043b87c"
       }
     },
     "perf-host-analysis": {
@@ -134,30 +230,30 @@
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-07T10:55:34.002435+08:00",
+      "installed_at": "2026-12-19T18:44:52.031518+08:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "11102e4",
-      "tree_hash": "f156f16edb93b5e998b52a8a37327153ff6d9855",
-      "commit": "11102e4f9c069e84140c4c5d38a8a3c839351e97",
+      "version": "6afb8e2",
+      "tree_hash": "e88c47694b95f1bbb1a6375015271f3dd6ec2178",
+      "commit": "6afb8e264b05a6bdf235fdecfeeac292d8285172",
       "file_hashes": {
-        "SKILL.md": "sha256:9247a00b0cc116201f943489dd5381606e599ce46b286d8e8802cb7b6466a757",
+        "SKILL.md": "sha256:fbe042a0b9914937c8a52288325ea0d954c8f7a48d34f3aaa01fdf9b91bfcf23",
         "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
-        "references/backup.md": "sha256:d794b66b18120cfaae0dcb3773031a08426895fd618d02393337a1eb57f98f6f",
+        "references/audit.md": "sha256:9fda8f70080703c9fe19d4b560fde6c5b332caf0993f47f8efafb726d1827e55",
+        "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
         "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
-        "references/hooks.md": "sha256:097a3ff6cd3af76f0f175438639e17336af5b47d92fd33b3e6421dfb7e9f620f",
+        "references/hooks.md": "sha256:bf9cd07084de91dfb418b5c65f95d2171df95363eacc755ed803b606eee6854b",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:d081557c0cb568570118d2e676510391f04bea54cf174b7a9d26fe601608c32e",
+        "references/install.md": "sha256:d87a43f76607ee12503021a6c81a2b3ff70b091ffc85b8f2db829d8ef51b5653",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:d8d65a2e8bd7d7b2630e3c4024ed4d52474bbfa07a1c1f278067911689c33e6c",
+        "references/mcp.md": "sha256:1ebd55fd4050c8ed6e44b38341d1640c9e41f004b639f091ef1e31a4c31da6b3",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
         "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:f4f926f965d987256754403bda8d20ef642fc7a2731261ff74ead0ce7983e1cc",
-        "references/status.md": "sha256:89809824b07f5b5c9f301f3a6d0a3ddafebd801875b01cb801f941055737c6ad",
-        "references/sync.md": "sha256:c80acf3d81c18ac31d52caf89a9815dadc5936e4dcaf3a6e1c5db9e06ed40efa",
-        "references/targets.md": "sha256:3f16581053fa09432629bbebf2228a014e2b797cd3bea1248e6058b35607c249",
+        "references/plugins.md": "sha256:d4c72d368bce8c0f5735374ccfddc116fa088e99265920da464732ed00fe5ac0",
+        "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
+        "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
+        "references/targets.md": "sha256:84bfea12b0c503cada6a413e475cd806f71bd6a0aa9c3ed92f61a0dd8759085e",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }
@@ -238,6 +334,24 @@
       "repo_url": "https://github.com/jiweibo/RunRelay.git",
       "skills": [
         ".agents/skills/runrelay"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/runkids/skillshare.git",
+      "skills": [
+        "skills/skillshare"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/obsidianmd/obsidian-skills.git",
+      "skills": [
+        "plugins/obsidian/skills/defuddle",
+        "plugins/obsidian/skills/json-canvas",
+        "plugins/obsidian/skills/knap",
+        "plugins/obsidian/skills/obsidian-bases",
+        "plugins/obsidian/skills/obsidian-cli",
+        "plugins/obsidian/skills/obsidian-headless",
+        "plugins/obsidian/skills/obsidian-markdown"
       ]
     }
   ]
