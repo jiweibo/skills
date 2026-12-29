@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "84b54d85-af21-4e15-a65d-2cae6f577a91",
+  "path": "perf-nsight-systems",
+  "path_key": "perf-nsight-systems",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

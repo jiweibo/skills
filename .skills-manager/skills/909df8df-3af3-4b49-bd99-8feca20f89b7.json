@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "909df8df-3af3-4b49-bd99-8feca20f89b7",
+  "path": "teachme",
+  "path_key": "teachme",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

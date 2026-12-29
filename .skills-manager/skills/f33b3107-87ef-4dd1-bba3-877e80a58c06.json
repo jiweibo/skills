@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "f33b3107-87ef-4dd1-bba3-877e80a58c06",
+  "path": "runrelay",
+  "path_key": "runrelay",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

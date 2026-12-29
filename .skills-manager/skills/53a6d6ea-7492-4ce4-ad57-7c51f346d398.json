@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "53a6d6ea-7492-4ce4-ad57-7c51f346d398",
+  "path": "defuddle",
+  "path_key": "defuddle",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

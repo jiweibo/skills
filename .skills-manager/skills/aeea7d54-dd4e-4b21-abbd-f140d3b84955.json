@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "aeea7d54-dd4e-4b21-abbd-f140d3b84955",
+  "path": "vllm-prefix-cache-bench",
+  "path_key": "vllm-prefix-cache-bench",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "4f1999bb-aa3a-449a-8f6e-d45fe7150a88",
+  "path": "vllm-bench-serve",
+  "path_key": "vllm-bench-serve",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

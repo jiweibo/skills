@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "5c5bcb69-5779-44c3-8771-08302e77401e",
+  "path": "knap",
+  "path_key": "knap",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
