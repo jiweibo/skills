@@ -14,6 +14,48 @@
         "SKILL.md": "sha256:03f6b519e691cc79290369f05305c1608c0d9f2cfd82e1a8ca430d339b9f862f"
       }
     },
+    "grill-me": {
+      "source": "github.com/mattpocock/skills/skills/productivity/grill-me",
+      "type": "github-subdir",
+      "installed_at": "2026-12-31T11:59:55.063081+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/grill-me",
+      "version": "558baad",
+      "tree_hash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "file_hashes": {
+        "SKILL.md": "sha256:caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+        "agents/openai.yaml": "sha256:c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+      }
+    },
+    "grill-with-docs": {
+      "source": "github.com/mattpocock/skills/skills/engineering/grill-with-docs",
+      "type": "github-subdir",
+      "installed_at": "2026-12-31T11:59:55.217141+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/grill-with-docs",
+      "version": "558baad",
+      "tree_hash": "eedaf2562c83155115e9c649fa3ecaac2e10e81d",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "file_hashes": {
+        "SKILL.md": "sha256:7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+        "agents/openai.yaml": "sha256:94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+      }
+    },
+    "grilling": {
+      "source": "github.com/mattpocock/skills/skills/productivity/grilling",
+      "type": "github-subdir",
+      "installed_at": "2026-12-31T11:59:55.14657+08:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/grilling",
+      "version": "558baad",
+      "tree_hash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "file_hashes": {
+        "SKILL.md": "sha256:f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+        "agents/openai.yaml": "sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+      }
+    },
     "investigate-codebase": {
       "source": "github.com/Data-System-School/agent-skills/investigate-codebase",
       "type": "github-subdir",
@@ -230,31 +272,31 @@
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-19T18:44:52.031518+08:00",
+      "installed_at": "2026-12-29T20:32:19.020052+08:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "6afb8e2",
-      "tree_hash": "e88c47694b95f1bbb1a6375015271f3dd6ec2178",
-      "commit": "6afb8e264b05a6bdf235fdecfeeac292d8285172",
+      "version": "83f4326",
+      "tree_hash": "6f67e6541cef14003d9279994d6b2b7dc9cbd486",
+      "commit": "83f4326131e3f3cf6f3239f27a46629c8a99b961",
       "file_hashes": {
-        "SKILL.md": "sha256:fbe042a0b9914937c8a52288325ea0d954c8f7a48d34f3aaa01fdf9b91bfcf23",
-        "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
+        "SKILL.md": "sha256:3db1914f40899576acecf91e77597d951d9e5fd6657e4c07bc99b1a2d6afd14f",
+        "references/TROUBLESHOOTING.md": "sha256:aa56aa696797d5b1dbf4251e34408e08a74895ba7df1492dc560d9e8f8ddf67f",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:9fda8f70080703c9fe19d4b560fde6c5b332caf0993f47f8efafb726d1827e55",
-        "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
-        "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
-        "references/hooks.md": "sha256:bf9cd07084de91dfb418b5c65f95d2171df95363eacc755ed803b606eee6854b",
-        "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:d87a43f76607ee12503021a6c81a2b3ff70b091ffc85b8f2db829d8ef51b5653",
-        "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:1ebd55fd4050c8ed6e44b38341d1640c9e41f004b639f091ef1e31a4c31da6b3",
-        "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
-        "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:d4c72d368bce8c0f5735374ccfddc116fa088e99265920da464732ed00fe5ac0",
-        "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
-        "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
-        "references/targets.md": "sha256:84bfea12b0c503cada6a413e475cd806f71bd6a0aa9c3ed92f61a0dd8759085e",
-        "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
+        "references/audit.md": "sha256:66598a24a4bfef898d6105c3c3b609bd7ab40df9efaabc35192dde0f4a3e3ecd",
+        "references/backup.md": "sha256:1c48918395f6a72947cdef6e41717a4d67a279f48411189888c99eb2b9035d9b",
+        "references/extras.md": "sha256:58bb092f5565add4e6d56775b03d4ab510c43064cc4ab248a9927c47935c16b1",
+        "references/hooks.md": "sha256:e78879c26ec6025ed6306eed7b18a0d106a27bc0d87cb9eb9925ccbdac869cf3",
+        "references/init.md": "sha256:715fa7f7d02b4c337978f2b5fe323d7613e73f9181a5f45f43348e831f8bc10e",
+        "references/install.md": "sha256:fd42cb5188d23393f2a65f5e30426130212dda445da13b06cb1c225798831153",
+        "references/log.md": "sha256:b948e2aaa1e94c10dff69c5f367dafa6f25e11779635ef4282d184e39434c9da",
+        "references/mcp.md": "sha256:7302e67a980d79b03d4c76581a9e0d80ec8015e0609e3aee5353debe18b1beaa",
+        "references/memory-review.md": "sha256:e2a906ee38632bf338bb905715307d83b0eaf45070ef2cd4cd53acb74a60c6e7",
+        "references/native-agents.md": "sha256:c50ab7fe4e91b51bc99433edae272e1831d50d48a065769c9a222ae1d113b9bf",
+        "references/plugins.md": "sha256:ab5430fefe894fa4162668ec3d5ccd3bde38a0f68d9c3f2e9ee924d97dd5dbed",
+        "references/status.md": "sha256:4a659a0430e4c970b3b41e1eb21501219d4438a90e89b51e8481c6b5cee7c3c6",
+        "references/sync.md": "sha256:1d92e1599af24c32e1888c635a7ac90005ff8097e7910e0af9f1c4312ed4b732",
+        "references/targets.md": "sha256:cf13e8054de7de995f29986ec17672ae10e021b5c23962a33224b74aaaec9a2e",
+        "references/trash.md": "sha256:fb8bf0f7c210a7572330b0d526f3b37750555dda464f956a247b74200d80d26b",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }
     },
@@ -352,6 +394,50 @@
         "plugins/obsidian/skills/obsidian-cli",
         "plugins/obsidian/skills/obsidian-headless",
         "plugins/obsidian/skills/obsidian-markdown"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "skills": [
+        "skills/engineering/ask-matt",
+        "skills/engineering/code-review",
+        "skills/engineering/codebase-design",
+        "skills/engineering/diagnosing-bugs",
+        "skills/engineering/domain-modeling",
+        "skills/engineering/grill-with-docs",
+        "skills/engineering/implement",
+        "skills/engineering/implement-spec",
+        "skills/engineering/improve-codebase-architecture",
+        "skills/engineering/pr",
+        "skills/engineering/prototype",
+        "skills/engineering/research",
+        "skills/engineering/retro",
+        "skills/engineering/setup-matt-pocock-skills",
+        "skills/engineering/tdd",
+        "skills/engineering/to-spec",
+        "skills/engineering/to-tickets",
+        "skills/engineering/triage",
+        "skills/engineering/wayfinder",
+        "skills/engineering/wizard",
+        "skills/in-progress/claude-handoff",
+        "skills/in-progress/ea",
+        "skills/in-progress/loop-me",
+        "skills/in-progress/perfect-docs",
+        "skills/in-progress/setup-ts-deep-modules",
+        "skills/in-progress/software-factory",
+        "skills/in-progress/writing-beats",
+        "skills/in-progress/writing-fragments",
+        "skills/in-progress/writing-shape",
+        "skills/misc/git-guardrails-claude-code",
+        "skills/misc/migrate-to-shoehorn",
+        "skills/misc/scaffold-exercises",
+        "skills/productivity/grill-me",
+        "skills/productivity/grilling",
+        "skills/productivity/handoff",
+        "skills/productivity/teach",
+        "skills/productivity/to-questionnaire",
+        "skills/productivity/wait-what",
+        "skills/productivity/writing-for-agents"
       ]
     }
   ]
