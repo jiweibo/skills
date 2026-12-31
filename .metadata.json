@@ -272,29 +272,29 @@
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-31T12:15:24.388579+08:00",
+      "installed_at": "2026-12-31T18:44:58.707531+08:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "c2444f9",
-      "tree_hash": "9b994e8bd8c115c9014d0fb4ba7430184a10d480",
-      "commit": "c2444f91e67bc6ac80f3bad93059fbbab8f8fa21",
+      "version": "ab955de",
+      "tree_hash": "408163e4a38bea6b881daf29933a76ebaa55c6aa",
+      "commit": "ab955de9f2ed9ea2654a0da34f87f0886702865a",
       "file_hashes": {
         "SKILL.md": "sha256:3db708fb01024368a0deba8c61b9b22963c6dbf8bac989af7a0b85c20c51f358",
         "references/TROUBLESHOOTING.md": "sha256:4204ada3b5824b1b77330cc9fdac2b3fc73eb27b0fa583d6fc67633a8fcf817d",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:05c235cf335ba653e2bf446e5ce4277e68fe8bdd56ef8916ff41a2bb96c2effb",
         "references/backup.md": "sha256:1c48918395f6a72947cdef6e41717a4d67a279f48411189888c99eb2b9035d9b",
-        "references/extras.md": "sha256:e2569fa6b498ccbf9a9e24e40fd5928b931cb34539da58e1054db0e199d9de61",
-        "references/hooks.md": "sha256:46234a00f380a98ac5ac38d2943885ceb3b9f1d526295f09a57485bb130fbc1b",
+        "references/extras.md": "sha256:a415af117fb380966e30890e95031e4c5615b765df172f0b707dc4b27ead8de4",
+        "references/hooks.md": "sha256:abc6df6a042054c8e77e77100728953b33a2c8dbfc5c9694dc7d07eab1496711",
         "references/init.md": "sha256:4ba89677fee264a7eb4f7c8bc7f83c0aee2cff81954ac01100c36cedc45d5a3c",
-        "references/install.md": "sha256:cc4739f1932f04542cac668f02579dd3d68bea1802e06c1395f9db7512253200",
-        "references/log.md": "sha256:b948e2aaa1e94c10dff69c5f367dafa6f25e11779635ef4282d184e39434c9da",
+        "references/install.md": "sha256:e8b3ebd6ae6dc6a9dbb19759caf36b485e68a85aa0e9d8cbb4fafbc3592efc3c",
+        "references/log.md": "sha256:f90bf312c3e49c96d4fd9990011cbf033d4c2fc673bffa92872cfa522f195c5c",
         "references/mcp.md": "sha256:cf2d9bc2ca3895245bdea84e530bd8ea1bc5727697c17641d6afe3e4616c9e59",
         "references/memory-review.md": "sha256:e2a906ee38632bf338bb905715307d83b0eaf45070ef2cd4cd53acb74a60c6e7",
         "references/native-agents.md": "sha256:776583ca29db4b7e9e16f8529fca8dd2795dd3757e463a7bfc03a087f5e8334e",
-        "references/plugins.md": "sha256:0ea7dcfa80f6194589184051bbed6b95999b1f68a82f35794017898a43013166",
+        "references/plugins.md": "sha256:d3d309a3a2bfbdddd6417fb55f95bd2361b5eec92e9156d0d1c88d7c3191d455",
         "references/status.md": "sha256:49cd725da8c4f30d25e9a1a480cffafb4565dd60f9f39ce9901948eac164bf50",
-        "references/sync.md": "sha256:54b06ce19e1e4b33137f8f69f8670013650c63a0cfbc4a44b1c643fa2197fe93",
+        "references/sync.md": "sha256:96d520768026db3879a851e8389094dd201980a39a48e0e6414f4cefd9558a7a",
         "references/targets.md": "sha256:e14975ed668959016720b3d261e6791b894adfd4dcf19f55d185a349cb39990b",
         "references/trash.md": "sha256:18ba6c2e0931f46f0460dc97a62ece48646d27e8826ceb17fdbbbac1dec6e423",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
@@ -461,6 +461,12 @@
         "plugins/vllm-skills/skills/vllm-deploy-k8s",
         "plugins/vllm-skills/skills/vllm-deploy-simple",
         "plugins/vllm-skills/skills/vllm-prefix-cache-bench"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/Data-System-School/agent-skills.git",
+      "skills": [
+        "investigate-codebase"
       ]
     }
   ]
